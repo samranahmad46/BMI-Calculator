@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:bmi_calculator/constants.dart';
 
 class BottomButton extends StatelessWidget {
-  BottomButton({@required this.onTap, @required this.buttonTitle});
+  const BottomButton({
+    super.key,
+    required this.onTap,
+    required this.buttonTitle,
+  });
 
-  final Function onTap;
+  final VoidCallback onTap; // ✅ instead of Function
   final String buttonTitle;
 
   @override
@@ -12,17 +16,17 @@ class BottomButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width: double.infinity,
+        height: kBottomContainerHeight,
+        margin: const EdgeInsets.only(top: 10.0),
+        padding: const EdgeInsets.only(bottom: 20.0),
+        color: kBottomContainerColour,
         child: Center(
           child: Text(
             buttonTitle,
             style: kLargeButtonTextStyle,
           ),
         ),
-        color: kBottomContainerColour,
-        margin: EdgeInsets.only(top: 10.0),
-        padding: EdgeInsets.only(bottom: 20.0),
-        width: double.infinity,
-        height: kBottomContainerHeight,
       ),
     );
   }
